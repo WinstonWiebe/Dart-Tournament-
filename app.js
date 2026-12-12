@@ -174,8 +174,14 @@
       row.innerHTML = `<span class="seed">${esc(seed)}</span><span class="name">${esc(side.name || "TBD")}</span>` +
         `<span class="mark"></span><span class="score">${esc(String(score))}</span>`;
       row.title = side.name ? (mode === "predict" ? "Pick " + side.name + " to win" : "Mark " + side.name + " as the winner") : "";
-      row.addEventListener("click", () => onPick(match, side));
-      if (match.r === 0) row.addEventListener("dblclick", () => onRename(side.drawIndex, side.name));
+      if (match.r === 0) {
+        // Wait briefly so a double-click (rename) can cancel the pick.
+        let timer = null;
+        row.addEventListener("click", () => { clearTimeout(timer); timer = setTimeout(() => onPick(match, side), 230); });
+        row.addEventListener("dblclick", () => { clearTimeout(timer); onRename(side.drawIndex, side.name); });
+      } else {
+        row.addEventListener("click", () => onPick(match, side));
+      }
       card.appendChild(row);
     });
     slot.appendChild(card);
