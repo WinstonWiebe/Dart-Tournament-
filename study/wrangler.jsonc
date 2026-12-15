@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker that serves the study page as static files.
+  // In Cloudflare: Workers & Pages → Create → Import a repository → set "Root directory" to /study
+  "name": "words-with-winston",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  }
+}
